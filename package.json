@@ -11,12 +11,14 @@
     "lint:fix": "prettier --write .",
     "test": "jest",
     "test:watch": "jest --watchAll",
-    "migration:create": "node-pg-migrate create"
+    "migration:create": "node-pg-migrate -m infra/migrations create",
+    "migration:up": "node-pg-migrate -m infra/migrations --envPath .env.development up"
   },
   "author": "",
   "license": "MIT",
   "description": "",
   "dependencies": {
+    "dotenv": "^18.0.10",
     "next": "^16.4.6",
     "node-pg-migrate": "^9.0.0",
     "pg": "^8.22.0",
